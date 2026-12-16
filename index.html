@@ -162,10 +162,13 @@ h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;letter-spacing:-.02em;marg
 .send-btn{width:100%;justify-content:center;background:linear-gradient(90deg,#1e6fff,#0ea5e9);color:#fff;box-shadow:0 10px 30px rgba(30,111,255,.35)}
 .send-btn:hover{transform:translateY(-2px)}
 .send-btn svg{fill:#fff}
-/* GISCUS */
-.giscus-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:22px;overflow:hidden}
-.giscus-card .giscus,.giscus-card .giscus-frame{width:100%;border:none}
-.giscus-card iframe{background:#0d1117 !important;border-radius:12px}
+/* PUBLIC COMMENTS */
+.comments-form-card,.comments-feed-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:26px}
+.comments-form-card{position:sticky;top:108px}
+.comments-form-card .field input,.comments-form-card .field textarea{padding-left:16px}
+.comments-form-card .field textarea{min-height:148px}
+.comments-submit{width:100%;justify-content:center}
+@media(max-width:900px){.comments-form-card{position:static}}
 /* COMMENTS */
 .comments-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
 @media(max-width:900px){.comments-grid{grid-template-columns:1fr}}
@@ -252,7 +255,7 @@ footer b{color:var(--text)}
         <a class="soc" href="https://www.linkedin.com/in/mahad-hassan-498038391" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.16h4.52V23H.24V8.16zM8.34 8.16h4.33v2.02h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.1c0-1.7-.03-3.88-2.37-3.88-2.37 0-2.73 1.85-2.73 3.76V23H8.34V8.16z"/></svg></a>
         <a class="soc" href="https://www.instagram.com/callme__mhd" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23a3.7 3.7 0 0 1-.9 1.38c-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.9 5.9 0 0 0-2.13 1.38A5.9 5.9 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.8.72 1.47 1.38 2.13a5.9 5.9 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.13-1.38 5.9 5.9 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.13A5.9 5.9 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.15A4 4 0 1 1 16 12a4 4 0 0 1-4 3.99zm6.4-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg></a>
         <a class="soc" href="https://wa.me/252610739015" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01s-.52.07-.79.37c-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-3.71.97.99-3.62-.24-.37a9.79 9.79 0 0 1-1.5-5.22c0-5.41 4.41-9.81 9.83-9.81a9.75 9.75 0 0 1 6.94 2.88 9.74 9.74 0 0 1 2.87 6.94c0 5.41-4.41 9.82-9.81 9.82zM20.5 3.49A11.72 11.72 0 0 0 12.05 0C5.53 0 .22 5.31.22 11.83c0 2.09.55 4.12 1.58 5.92L.12 24l6.4-1.68a11.8 11.8 0 0 0 5.53 1.41h.01c6.52 0 11.83-5.31 11.83-11.83 0-3.16-1.23-6.13-3.46-8.41z"/></svg></a>
-        <a class="soc" href="/cdn-cgi/l/email-protection#b6dbd7ded7d2ded7c5c5d7d8c5dedfc4d3f6d1dbd7dfda98d5d9db" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M24 5.46v13.08c0 1.24-1.01 2.25-2.25 2.25H2.25C1.01 20.79 0 19.78 0 18.54V5.46C0 4.22 1.01 3.21 2.25 3.21h19.5C22.99 3.21 24 4.22 24 5.46zm-2.25 1.6L12 12.75 2.25 7.06v11.48h19.5V7.06z"/></svg></a>
+        <a class="soc" href="/cdn-cgi/l/email-protection#78151910191c10190b0b19160b10110a1d381f15191114561b1715" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M24 5.46v13.08c0 1.24-1.01 2.25-2.25 2.25H2.25C1.01 20.79 0 19.78 0 18.54V5.46C0 4.22 1.01 3.21 2.25 3.21h19.5C22.99 3.21 24 4.22 24 5.46zm-2.25 1.6L12 12.75 2.25 7.06v11.48h19.5V7.06z"/></svg></a>
       </div>
     </div>
     <div class="badge-wrap">
@@ -490,9 +493,9 @@ footer b{color:var(--text)}
         <span class="ic"><svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01s-.52.07-.79.37c-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-3.71.97.99-3.62-.24-.37a9.79 9.79 0 0 1-1.5-5.22c0-5.41 4.41-9.81 9.83-9.81a9.75 9.75 0 0 1 6.94 2.88 9.74 9.74 0 0 1 2.87 6.94c0 5.41-4.41 9.82-9.81 9.82zM20.5 3.49A11.72 11.72 0 0 0 12.05 0C5.53 0 .22 5.31.22 11.83c0 2.09.55 4.12 1.58 5.92L.12 24l6.4-1.68a11.8 11.8 0 0 0 5.53 1.41h.01c6.52 0 11.83-5.31 11.83-11.83 0-3.16-1.23-6.13-3.46-8.41z"/></svg></span>
         <span><strong>WhatsApp</strong><br><small style="color:var(--muted)">+252 61 073 9015</small></span>
       </a>
-        <a class="card contact-card" href="/cdn-cgi/l/email-protection#49242821282d21283a3a28273a21203b2c092e24282025672a2624">
+        <a class="card contact-card" href="/cdn-cgi/l/email-protection#472a262f26232f2634342629342f2e352207202a262e2b6924282a">
         <span class="ic"><svg viewBox="0 0 24 24"><path d="M24 5.46v13.08c0 1.24-1.01 2.25-2.25 2.25H2.25C1.01 20.79 0 19.78 0 18.54V5.46C0 4.22 1.01 3.21 2.25 3.21h19.5C22.99 3.21 24 4.22 24 5.46zm-2.25 1.6L12 12.75 2.25 7.06v11.48h19.5V7.06z"/></svg></span>
-        <span><strong>Email</strong><br><small style="color:var(--muted)"><span class="__cf_email__" data-cfemail="49242821282d21283a3a28273a21203b2c092e24282025672a2624">[email&#160;protected]</span></small></span>
+        <span><strong>Email</strong><br><small style="color:var(--muted)"><span class="__cf_email__" data-cfemail="3459555c55505c554747555a475c5d4651745359555d581a575b59">[email&#160;protected]</span></small></span>
       </a>
         </div>
       </div>
@@ -500,33 +503,42 @@ footer b{color:var(--text)}
   </div>
 </section>
 
-<!-- COMMENTS (Giscus / GitHub Discussions) -->
+<!-- COMMENTS (Supabase public comments; no GitHub account required) -->
 <section id="comments" style="background:var(--bg2)">
   <div class="wrap reveal">
     <div class="eyebrow">Comments</div>
     <h2>Leave a comment</h2>
-    <p class="sub">Comments are public and powered by GitHub Discussions — everyone can read them. To post, sign in with your GitHub account (takes 5 seconds).</p>
+    <p class="sub">Share your thoughts with everyone. No GitHub account is required — just enter your name and message.</p>
 
-    <div class="giscus-card">
-      <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://giscus.app/client.js"
-        data-repo="mahadhassanshire-svg/mahadhassanportfolio"
-        data-repo-id="R_kgDOVq6Pfg"
-        data-category="General"
-        data-category-id="DIC_kwDOVq6Pfs4DNois"
-        data-mapping="pathname"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="top"
-        data-theme="dark"
-        data-lang="en"
-        data-loading="lazy"
-        crossorigin="anonymous"
-        async>
-      </script>
+    <div class="comments-grid">
+      <div class="comments-form-card">
+        <div class="comments-head">Join the conversation <span class="count" id="commentCount">0</span></div>
+        <p class="hint" style="text-align:left;margin:0 0 18px">Your comment will be public on this portfolio.</p>
+        <form id="commentForm" novalidate>
+          <label class="field">
+            <span>Your name</span>
+            <input id="commentName" name="name" type="text" maxlength="60" autocomplete="name" placeholder="e.g. Amina Mohamed" required>
+          </label>
+          <label class="field">
+            <span>Your comment</span>
+            <textarea id="commentMessage" name="message" maxlength="1000" placeholder="Write something kind and useful…" required></textarea>
+          </label>
+          <!-- Honeypot: real visitors never see or fill this field. -->
+          <input id="commentWebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;opacity:0">
+          <button class="btn btn-primary comments-submit" id="commentSubmit" type="submit">Post comment</button>
+          <div class="form-status" id="commentStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div class="comments-feed-card">
+        <div class="comments-head">Recent comments <span class="count" id="commentCountFeed">0</span></div>
+        <div class="comment-list" id="commentList">
+          <div class="empty-comments">Loading comments…</div>
+        </div>
+      </div>
     </div>
 
-    <p class="hint" style="text-align:left;margin-top:14px">Having trouble commenting? You can also reach me on <a href="https://wa.me/252610739015" style="color:var(--accent)">WhatsApp</a> or <a href="/cdn-cgi/l/email-protection#5a373b323b3e323b29293b34293233283f1a3d373b333674393537" style="color:var(--accent)">email</a>.</p>
+    <p class="hint" style="text-align:left;margin-top:14px">Comments are public. Please keep them respectful. Having trouble? Reach me on <a href="https://wa.me/252610739015" style="color:var(--accent)">WhatsApp</a> or <a href="/cdn-cgi/l/email-protection#1e737f767f7a767f6d6d7f706d76776c7b5e79737f7772307d7173" style="color:var(--accent)">email</a>.</p>
   </div>
 </section>
 
@@ -670,6 +682,98 @@ draw();
 
 
 <script>
+/* ================= PUBLIC COMMENTS =================
+   Supabase stores comments publicly. The publishable key is safe in browser code;
+   Row Level Security in Supabase allows only public read/insert, not edit/delete.
+================================================= */
+var SUPABASE_URL = "https://wyxidwjzshpajfflmwrg.supabase.co";
+var SUPABASE_KEY = "sb_publishable_9Bpjwdh9nWkYlY01Xt0F7w_kG7UXYWG";
+var COMMENTS_API = SUPABASE_URL + "/rest/v1/comments";
+var commentHeaders = {
+  apikey: SUPABASE_KEY,
+  Authorization: "Bearer " + SUPABASE_KEY,
+  "Content-Type": "application/json"
+};
+var commentList = document.getElementById("commentList");
+var commentForm = document.getElementById("commentForm");
+var commentName = document.getElementById("commentName");
+var commentMessage = document.getElementById("commentMessage");
+var commentWebsite = document.getElementById("commentWebsite");
+var commentSubmit = document.getElementById("commentSubmit");
+var commentStatus = document.getElementById("commentStatus");
+var commentCount = document.getElementById("commentCount");
+var commentCountFeed = document.getElementById("commentCountFeed");
+
+function setCommentStatus(message, kind){
+  commentStatus.textContent = message;
+  commentStatus.className = "form-status" + (kind ? " " + kind : "");
+}
+function initials(name){
+  return name.trim().split(/\s+/).slice(0,2).map(function(part){return part.charAt(0);}).join("").toUpperCase();
+}
+function commentDate(value){
+  try{return new Date(value).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});}
+  catch(e){return "";}
+}
+function renderComments(rows){
+  var count = rows.length;
+  commentCount.textContent = count;
+  commentCountFeed.textContent = count;
+  commentList.innerHTML = "";
+  if(!count){
+    commentList.innerHTML = '<div class="empty-comments">No comments yet. Be the first to say hello.</div>';
+    return;
+  }
+  rows.forEach(function(row){
+    var item = document.createElement("article"); item.className = "comment";
+    var avatar = document.createElement("div"); avatar.className = "av"; avatar.textContent = initials(row.name);
+    var body = document.createElement("div"); body.className = "body";
+    var who = document.createElement("div"); who.className = "who";
+    var name = document.createElement("b"); name.textContent = row.name;
+    var time = document.createElement("time"); time.textContent = commentDate(row.created_at);
+    var message = document.createElement("p"); message.textContent = row.message;
+    who.appendChild(name); who.appendChild(time); body.appendChild(who); body.appendChild(message);
+    item.appendChild(avatar); item.appendChild(body); commentList.appendChild(item);
+  });
+}
+function loadComments(){
+  fetch(COMMENTS_API + "?select=id,name,message,created_at&is_hidden=eq.false&order=created_at.desc&limit=50", {
+    headers:{apikey:SUPABASE_KEY, Authorization:"Bearer " + SUPABASE_KEY}
+  })
+  .then(function(response){if(!response.ok) throw new Error("load failed"); return response.json();})
+  .then(renderComments)
+  .catch(function(){
+    commentCount.textContent = "—"; commentCountFeed.textContent = "—";
+    commentList.innerHTML = '<div class="empty-comments">Comments are temporarily unavailable. Please try again shortly.</div>';
+  });
+}
+commentForm.addEventListener("submit", function(event){
+  event.preventDefault();
+  var name = commentName.value.trim();
+  var message = commentMessage.value.trim();
+  if(commentWebsite.value.trim()) return;
+  if(name.length < 2){setCommentStatus("Please enter your name.","err"); commentName.focus(); return;}
+  if(message.length < 3){setCommentStatus("Please write a longer comment.","err"); commentMessage.focus(); return;}
+  commentSubmit.disabled = true; commentSubmit.style.opacity = ".65";
+  setCommentStatus("Posting your comment…","");
+  fetch(COMMENTS_API, {
+    method:"POST",
+    headers:Object.assign({},commentHeaders,{Prefer:"return=minimal"}),
+    body:JSON.stringify({name:name,message:message})
+  })
+  .then(function(response){if(!response.ok) throw new Error("post failed");})
+  .then(function(){
+    commentForm.reset();
+    setCommentStatus("Your comment is now public. Thank you!","ok");
+    loadComments();
+  })
+  .catch(function(){setCommentStatus("Could not post right now. Please try again.","err");})
+  .finally(function(){commentSubmit.disabled=false; commentSubmit.style.opacity="1";});
+});
+loadComments();
+</script>
+
+<script>
 /* ================= CONTACT FORM =================
    Set CONTACT_ENDPOINT to a form service (Formspree, Web3Forms, Getform...)
    and messages will be emailed to you without leaving the page.
@@ -718,5 +822,5 @@ cForm.addEventListener('submit', function(e){
 });
 </script>
 
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6aec24dd99fa631',t:'MTc5NzQzNTMzNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6aec24dd99fa631',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
